@@ -1,6 +1,6 @@
 # System Architecture 
 
-## CSI4900 Feature Matrix
+## Feature Matrix
 
 ### Priority Levels
 
