@@ -26,8 +26,6 @@
 
 ### Notes
 
-Use this section for assumptions, scope decisions, dependencies, or features that need further discussion.
-
 - 
 - 
 - 
