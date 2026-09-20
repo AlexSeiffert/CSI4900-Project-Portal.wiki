@@ -13,7 +13,7 @@
 
 | ID | Feature | Description | Priority | Primary User |
 |---|---|---|---|---|
-| F-01 |  |  |  |  |
+| F-01 |Project Browsing  |A table with the following columns: Project Name, Project Description, Date Posted, Professor Name/Details, External URL (optional), Availability. This is where students will go to see the posted projects and take actions towards applying for them  |  Must Have|Students  | 
 | F-02 |  |  |  |  |
 | F-03 |  |  |  |  |
 | F-04 |  |  |  |  |
