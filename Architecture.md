@@ -25,6 +25,7 @@
 | F-10 | User Authentication |  A base level of authentication should be established letting users sign in as a student, supervisor, admin. True authentication will not be the focus of the MVP, however users must be able to assume the aforementioned roles in order to properly use the interface. The landing page will let users either sign in or create an account. Creating an account (for now) will allow users to pick their roles (rather than have them assumed through Microsoft). Authentication will use a cloud database (likely Supabase).| Must Have | All Users |
 | F-11 | Application Database |Defer to [Database Design](#database-design)  |Must Have  | N/A |
 | F-12 | Student Inquiries |A table containing the supervisors and their projects that a student has inquired about. After sending an inquiry, this table is automatically updated to the current list of inquiries. This feature could also contain functionality to remove/disable projects from the project table when they have already been inquired about. |Could Have  | Students|
+| F-13 | Data Exports |An export feature allowing users (likely just the Admin) to download the projects and professor data as a spreadsheet (.xlsx/.csv).  |Could Have  | Admin|
 
 ### Notes
 
