@@ -4,10 +4,10 @@
 
 ### Priority Levels
 
-- **Must Have** — Required for the core system to function.
-- **Should Have** — Important, but not required for the minimum viable product.
-- **Could Have** — Useful enhancement if time permits.
-- **Won't Have** — Out of scope for the current version.
+- **Must Have**: Required for the core system to function.
+- **Should Have**: Important, but not required for the minimum viable product.
+- **Could Have**: Useful enhancement if time permits.
+- **Won't Have**: Out of scope for the current version.
 
 ### Feature Matrix
 
