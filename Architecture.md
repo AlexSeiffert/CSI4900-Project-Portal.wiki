@@ -18,7 +18,7 @@
 | F-03 |Supervisor Profile  |A details page containing supervisor metadata and project information. The metadata will contain: Supervisor Name, Supervisor Contact Information, Topic Interests, External URL, and an About Me. The project information will have all the relevant details about the supervisor's projects (same as shown in project table), supervisors will also have the ability to add, edit, or delete projects from here. |Must Have  | Supervisors  |
 | F-04 |Project Creation  |A wizard/form where supervisors can create new project postings. The form will contain the same project information as described in the project table  |Must Have  |Supervisors  |
 | F-05 |Project Edit  |A wizard/form where supervisors can edit their existing project postings. Supervisors can edit all project information here.   |Must Have  | Supervisors  |
-| F-06 |Change Project Status  |An inline drop-down list on the supervisors details page where supervisors can update/change the status of their projects (i.e. available, unavailable, etc. |Could Have  |supervisors  |
+| F-06 |Change Project Status  |An inline drop-down list on the supervisors details page where supervisors can update/change the status of their projects (i.e. available, unavailable, etc. |Could Have  |Supervisors  |
 | F-07 |  |  |  |  |
 | F-08 |  |  |  |  |
 | F-09 |  |  |  |  |
