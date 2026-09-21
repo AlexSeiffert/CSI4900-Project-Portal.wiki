@@ -41,7 +41,25 @@ The API provides the interface between the frontend application and backend serv
 
 ## Architecture
 
+### Controllers
+Controllers are the entry point for API endpoints.
 
+Responsibilities:
+* receive HTTP requests
+* read route/query/body parameters
+* perform basic request validation
+* call the appropriate service or orchestration
+* return the HTTP response
+
+Controllers should remain thin and not contain complex business logic. 
+
+Example:
+
+`POST /projects/create -> ProjectController -> ProjectService`
+
+### Services
+
+### Orchestrations
 
 ## Endpoint Conversations 
 
