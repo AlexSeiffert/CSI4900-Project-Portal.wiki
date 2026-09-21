@@ -97,7 +97,7 @@ InquiryOrchestration
 
 ```
 
-General rule: Controllers handle HTTP, services handle one domain, and orchestrations coordinate multiple services.
+General rule: **controllers handle HTTP, services handle one domain, and orchestrations coordinate multiple services.**
 
 ## Endpoint Conversations 
 
