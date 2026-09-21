@@ -94,7 +94,6 @@ InquiryOrchestration
   ProjectService
  SupervisorService
    EmailService
-
 ```
 
 General rule: **controllers handle HTTP, services handle one domain, and orchestrations coordinate multiple services.**
