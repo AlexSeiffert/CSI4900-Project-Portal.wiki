@@ -83,7 +83,19 @@ Orchestrations handle workflows involving multiple services.
 
 Example:
 
-`POST inquiries/create -> InquiryController -> Inquiry Orchestration -> [InquiryService, ProjectService, SupervisorService, EmailService]`
+```
+POST inquiries/create
+         ↓
+ InquiryController
+         ↓
+InquiryOrchestration
+         ↓
+  InquiryService
+  ProjectService
+ SupervisorService
+   EmailService
+
+```
 
 General rule: Controllers handle HTTP, services handle one domain, and orchestrations coordinate multiple services.
 
