@@ -79,6 +79,14 @@ As a general rule: **services should not call other services**.
 
 ### Orchestrations
 
+Orchestrations handle workflows involving multiple services.
+
+Example:
+
+`POST inquiries/create -> InquiryController -> Inquiry Orchestration -> [InquiryService, ProjectService, SupervisorService, EmailService]`
+
+General rule: Controllers handle HTTP, services handle one domain, and orchestrations coordinate multiple services.
+
 ## Endpoint Conversations 
 
 ## Resource Groups
