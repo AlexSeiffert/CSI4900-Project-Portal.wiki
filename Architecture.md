@@ -31,4 +31,23 @@
 
 # API Design
 
+## Overview
+
+## Architecture
+
+## Endpoint Conversations 
+
+## Resource Groups
+
+## Request and Response Conventions 
+
+## Error Handling
+
+## Transaction/ Failure Handling
+
+## External Integrations
+
+## 
+
+
 # Authentication
