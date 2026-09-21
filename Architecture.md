@@ -1,6 +1,6 @@
 # System Architecture 
 
-## Feature Matrix
+## Feature List
 
 ### Priority Levels
 
