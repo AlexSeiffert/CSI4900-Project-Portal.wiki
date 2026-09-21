@@ -59,6 +59,24 @@ Example:
 
 ### Services
 
+Services handle logic for a single application domain/ resource.
+
+Typical responsibilities:
+* CRUD operations
+* domain-specific validation
+* reading/ writing data
+* enforcing resource related rules
+
+Examples:
+```
+ProjectService
+SupervisorService
+InquiryService
+UserService
+```
+
+As a general rule: **services should not call other services**.
+
 ### Orchestrations
 
 ## Endpoint Conversations 
