@@ -33,7 +33,15 @@
 
 ## Overview
 
+The API provides the interface between the frontend application and backend services.
+
+* Base route: `/api/v1`
+
+* General request flow: `Client -> Controller -> Service/ Orchestration -> Data Access/ External Services`
+
 ## Architecture
+
+
 
 ## Endpoint Conversations 
 
