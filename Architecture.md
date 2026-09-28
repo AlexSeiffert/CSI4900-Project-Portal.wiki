@@ -384,13 +384,82 @@ InquiryOrchestration
 General rule: **controllers handle HTTP, services handle one domain, and orchestrations coordinate multiple services.**
 
 ## Endpoint Conversations 
+### Base Route
 
-## Resource Groups
+All endpoints use:
+
+`/api/v1`
+
+### Resource Naming
+
+Routes should use:
+* lowercase resource name
+* plural resource names
+* descriptive action names
+* consistent endpoint patterns
+
+Examples:
+
+```
+/projects/getAll
+/projects/getById/{projectId}
+/projects/create
+/projects/update/{projectId}
+/projects/delete/{projectId}
+```
+
+The general convention is `/{resource}/{action}`
+
+### HTTP Methods
+
+HTTP methods should still reflect the type of operation being performed.
+
+
+Need | Endpoint
+-- | --
+Get all projects | GET /projects/getAll
+Get project by ID | GET /projects/getById/{projectId}
+Get projects by supervisor | GET /projects/getBySupervisor/{supervisorId}
+Get available projects | GET /projects/getByAvailability/{availability}
+Get projects by topic | GET /projects/getByTopic/{topic}
+Create a project | POST /projects/create
+Delete a project | DELETE /projects/delete/{projectId}
 
 ## Request and Response Conventions 
 
+Using: `Content-Type: application/json`
+
+For successful requests:
+
+```
+200 OK
+201 Created
+204 No Content
+```
+
 ## Error Handling
 
-## Transaction/ Failure Handling
+Using a consistent error response.
 
-## External Integrations
+Example:
+
+```
+{
+  "error": {
+    "code": "PROJECT_NOT_FOUND",
+    "message": "The requested project could not be found."
+  }
+}
+```
+
+With common codes such as:
+
+```
+400 Bad Request
+401 Unauthorized
+403 Forbidden
+404 Not Found
+409 Conflict
+422 Validation Error
+500 Internal Server Error
+```
