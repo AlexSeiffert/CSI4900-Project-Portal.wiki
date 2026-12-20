@@ -32,7 +32,7 @@ In Development the API also accepts an `X-Dev-User-Id` header, which Swagger's "
 
 `public.users` extends Supabase's `auth.users` with the `role` (`student`, `supervisor` or `admin`). The `handle_new_user()` trigger creates the row at signup from the role in the signup metadata, and a second trigger creates the matching profile row. A trigger blocks role changes made by ordinary users.
 
-**Known gap:** because the role comes from signup metadata, a public signup can request `admin`. See [Deployment](5---Deployment#before-going-public).
+**Known gap:** because the role comes from signup metadata, a public signup can request `admin`. See [Deployment](6---Deployment#before-going-public).
 
 ## Row-level security
 
