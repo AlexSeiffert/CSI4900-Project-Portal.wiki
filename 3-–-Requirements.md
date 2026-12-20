@@ -18,7 +18,7 @@ Each requirement has an ID, a testable statement, and a status.
 | AC-2 | After sign-in, each user lands on their own home page (`/student-home`, `/supervisor-home` or `/admin-home`) | Done |
 | AC-3 | A signed-out user who opens a protected page is sent to sign-in and returned to that page afterwards | Done |
 | AC-4 | A user who opens a page for another role is redirected to their own home. The API and database also refuse the data | Done |
-| AC-5 | Users sign in with their uOttawa Microsoft account | Planned |
+| AC-5 | Users sign in with their uOttawa Microsoft account (or creates their account separately| Planned |
 
 ### Students
 
