@@ -31,9 +31,9 @@ Each requirement has an ID, a testable statement, and a status.
 | ST-5 | A member can accept or decline an offer. Accepting one offer declines the student's other pending offers, after asking them to confirm | Done |
 | ST-6 | A member can leave a request. A creator can remove a friend from a draft | Done |
 | ST-7 | A student can see their requests with their status | Done |
-| ST-8 | A student can browse, search and filter projects and supervisors by topic, status and date | API only |
-| ST-9 | A student can save and unsave projects | API only |
-| ST-10 | A student can edit their profile and topic interests | API only |
+| ST-8 | A student can browse, search and filter projects and supervisors by topic, status and date | Done |
+| ST-9 | A student can save and unsave projects | Done |
+| ST-10 | A student can edit their profile and topic interests | Done |
 | ST-11 | A student receives project recommendations based on their interests | Planned |
 
 ### Supervisors
@@ -43,8 +43,8 @@ Each requirement has an ID, a testable statement, and a status.
 | SU-1 | A supervisor can see the requests sent to them | Done |
 | SU-2 | A supervisor can open a request, read its message, see its students and view every member's files | Done |
 | SU-3 | A supervisor can offer a match on a sent request, or close any request | Done |
-| SU-4 | A supervisor can create, edit, archive and delete their own projects, with topic tags and a status | API only |
-| SU-5 | A supervisor can edit their profile (contact email, external link, about me, topics) and set whether they accept inquiries | API only |
+| SU-4 | A supervisor can create, edit, archive and delete their own projects, with topic tags and a status | Done |
+| SU-5 | A supervisor can edit their profile (contact email, external link, about me, topics) and set whether they accept inquiries | Done |
 | SU-6 | A supervisor cannot edit another supervisor's projects or profile | Done (API and database) |
 
 ### Admins
