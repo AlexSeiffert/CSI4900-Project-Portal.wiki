@@ -6,7 +6,7 @@ Each requirement has an ID, a testable statement, and a status.
 | --- | --- |
 | **Done** | Works end to end in the UI |
 | **API only** | The API and database support it, but there is no UI yet |
-| **Planned** | Not built. Details are in [Future Roadmap](6-Future-Roadmap) |
+| **Planned** | Not built. Details are in [Future Roadmap](6---Future-Roadmap) |
 
 ## Functional requirements
 

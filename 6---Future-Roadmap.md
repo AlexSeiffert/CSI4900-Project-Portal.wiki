@@ -6,7 +6,7 @@ Ordered by what to do first.
 
 | Item | Why and how |
 | --- | --- |
-| **Close the signup role hole** | Anyone can sign up as admin today (see [Deployment](5-Deployment#before-going-public)). Read roles from `raw_app_meta_data`, update `db/seed/users.mjs`, and add a database test that a signup requesting `admin` fails |
+| **Close the signup role hole** | Anyone can sign up as admin today (see [Deployment](5---Deployment#before-going-public)). Read roles from `raw_app_meta_data`, update `db/seed/users.mjs`, and add a database test that a signup requesting `admin` fails |
 | **Host the app** | API and static frontend, then update the Supabase site URL and CORS origins |
 | **Shared Terraform state** | Move state off one laptop to a remote backend so any maintainer can run Terraform safely |
 | **A staging environment** | There is only the live project now, so seed scripts and migrations hit real data |
