@@ -6,8 +6,6 @@ Source: [github.com/AlexSeiffert/CSI4900-Project-Portal](https://github.com/Alex
 
 ## New developer? Read one page: [Development](Development)
 
-It takes you from a fresh machine to a running app in about 15 minutes. Everything else is reference, for when you are lost.
-
 | When you need to... | Read |
 | --- | --- |
 | Know what the app does | [Project Overview](Project-Overview) |
