@@ -5,7 +5,7 @@ Reference only. The app is not hosted yet. The database, auth and file storage a
 ## Steps
 
 1. **Fix the signup role hole first** (see below).
-2. **Host the API.** Publish it with `dotnet publish backend/API -c Release` to any .NET host, such as Azure App Service, Fly.io or Render. Set the same variables as the `.env` in [Development](Development), plus `Cors__AllowedOrigins__0=https://<frontend-origin>`.
+2. **Host the API.** Publish it with `dotnet publish backend/API -c Release` to any .NET host, such as Azure App Service, Fly.io or Render. Set the same variables as the `.env` in [Development](4-Development), plus `Cors__AllowedOrigins__0=https://<frontend-origin>`.
 3. **Host the frontend.** Publish it with `dotnet publish frontend/uoProjects -c Release` and serve the `wwwroot` output from any static host. Set `Api:BaseUrl`, `Supabase:AuthUrl` (ending in `/auth/v1`) and `Supabase:PublishableKey` in its configuration. Every route must fall back to `index.html`.
 4. **Set the Supabase site URL** to the frontend URL. It is `http://localhost:3000` in `infra/modules/supabase-cloud/auth.tf`. You can also change it in the dashboard under Authentication, URL Configuration.
 
