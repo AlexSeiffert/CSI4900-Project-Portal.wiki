@@ -1,1 +1,52 @@
-WIP
+# Project Overview
+
+## Problem
+
+Finding a CSI4900 honours project and supervisor currently means scattered emails. uoProjects puts projects, supervisors and requests in one place.
+
+## Users
+
+| Role | Can do |
+| --- | --- |
+| **Student** | Browse and filter projects and supervisors, save projects, start a group request (add friends by email, attach a résumé and transcript), accept or decline offers |
+| **Supervisor** | Edit their profile and topics, create, edit and archive projects, review requests, offer a match or close a request |
+| **Admin** | See and edit everything, set the maximum group size, archive or unarchive all projects, export data |
+
+## How a request works
+
+```
+draft → sent → offered → matched
+                  └────→ closed
+```
+
+1. A student picks a project and writes a message (2000 characters at most), then adds friends by email, up to the admin-set group size (3 by default).
+2. The app opens Outlook with the message to the supervisor. The student confirms they sent it, which moves the request to `sent`.
+3. The supervisor offers a match, or closes the request.
+4. Each member accepts or declines. The request becomes `matched` once every member has answered and at least one accepted.
+
+## Stack
+
+| Part | Technology |
+| --- | --- |
+| Frontend | Blazor WebAssembly (.NET 10), MudBlazor, Tailwind CSS |
+| Backend | ASP.NET Core Web API (.NET 10), EF Core |
+| Database, auth and file storage | Supabase (PostgreSQL with row-level security) |
+| Infrastructure | Terraform |
+| CI | GitHub Actions: backend tests, database tests, Terraform validation |
+
+## Status
+
+Working: sign-in, role-based pages, project browsing, group requests with file uploads, and the admin dashboard with insights, exports and settings.
+
+Not done: Microsoft (uOttawa) sign-in, hosting, and the security items in [Future Roadmap](Future-Roadmap).
+
+## Repository map
+
+| Folder | Contents |
+| --- | --- |
+| `backend/` | API and its tests |
+| `frontend/` | Blazor app and its tests |
+| `db/` | SQL migrations (the schema's source of truth), seed scripts, database tests |
+| `infra/` | Terraform for the Supabase project and a placeholder for Azure AD |
+
+Each of `backend/`, `frontend/` and `db/tests/` has its own README with detail.

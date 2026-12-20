@@ -308,9 +308,11 @@ db/migrations/
   0009_inquiries.sql
   0010_inquiry_attachments.sql
   0011_saved_projects.sql
+  0012_topic_tags.sql
+  0013_app_settings.sql
 ```
 
-Continues directly after `0001–0004` in `auth-database-plan.md`. RLS policies for each table are defined in the same migration as the table itself, following the pattern set in `0003_rls_users.sql`, not deferred to a separate pass.
+`app_settings` holds the admin-editable settings, currently the maximum inquiry group size (1 to 10, default 3). Migrations continue after `0001–0004`. RLS policies for each table are defined in the same migration as the table itself, following the pattern set in `0003_rls_users.sql`, not deferred to a separate pass.
 
 
 
@@ -322,7 +324,9 @@ The API provides the interface between the frontend application and backend serv
 
 * Base route: `/api/v1`
 
-* General request flow: `Client -> Controller -> Service/ Orchestration -> Data Access/ External Services`
+* General request flow: `Client -> Controller -> Service -> Repository -> Postgres`
+
+The full endpoint list with examples is in the [backend README](https://github.com/AlexSeiffert/CSI4900-Project-Portal/blob/main/backend/README.md).
 
 ## Architecture
 
@@ -340,7 +344,7 @@ Controllers should remain thin and not contain complex business logic.
 
 Example:
 
-`POST /projects/create -> ProjectController -> ProjectService`
+`POST /projects -> ProjectsController -> ProjectService`
 
 ### Services
 
@@ -357,29 +361,17 @@ Examples:
 ProjectService
 SupervisorService
 InquiryService
-UserService
+StudentService
+SavedProjectService
+SettingsService
+TopicService
 ```
 
-As a general rule: **services should not call other services**.
+Each service talks to the database through a repository in `Repositories/`. As a general rule: **services should not call other services**.
 
 ### Orchestrations
 
-Orchestrations handle workflows involving multiple services.
-
-Example:
-
-```
-POST inquiries/create
-         ↓
- InquiryController
-         ↓
-InquiryOrchestration
-         ↓
-  InquiryService
-  ProjectService
- SupervisorService
-   EmailService
-```
+Orchestrations handle workflows involving multiple services. The `Orchestrations/` folder exists but is empty, because no workflow has needed one yet. Inquiries are handled by `InquiryService` alone, and the student sends the email themselves through Outlook.
 
 General rule: **controllers handle HTTP, services handle one domain, and orchestrations coordinate multiple services.**
 
@@ -395,35 +387,25 @@ All endpoints use:
 Routes should use:
 * lowercase resource name
 * plural resource names
-* descriptive action names
-* consistent endpoint patterns
+* no verbs in paths, because the HTTP method is the action
+* filters as sub-resources, such as `/projects/supervisors/{id}`
 
-Examples:
-
-```
-/projects/getAll
-/projects/getById/{projectId}
-/projects/create
-/projects/update/{projectId}
-/projects/delete/{projectId}
-```
-
-The general convention is `/{resource}/{action}`
+The convention is `/{resource}` and `/{resource}/{id}`.
 
 ### HTTP Methods
 
-HTTP methods should still reflect the type of operation being performed.
-
+The HTTP method says what the request does.
 
 Need | Endpoint
 -- | --
-Get all projects | GET /projects/getAll
-Get project by ID | GET /projects/getById/{projectId}
-Get projects by supervisor | GET /projects/getBySupervisor/{supervisorId}
-Get available projects | GET /projects/getByAvailability/{availability}
-Get projects by topic | GET /projects/getByTopic/{topic}
-Create a project | POST /projects/create
-Delete a project | DELETE /projects/delete/{projectId}
+Get all projects | GET /projects
+Get project by ID | GET /projects/{id}
+Get projects by supervisor | GET /projects/supervisors/{supervisorId}
+Get projects by status | GET /projects/statuses/{status}
+Get projects by topic | GET /projects/topics/{topicId}
+Create a project | POST /projects
+Update a project | PUT /projects/{id}
+Delete a project | DELETE /projects/{id}
 
 ## Request and Response Conventions 
 
@@ -439,20 +421,7 @@ For successful requests:
 
 ## Error Handling
 
-Using a consistent error response.
-
-Example:
-
-```
-{
-  "error": {
-    "code": "PROJECT_NOT_FOUND",
-    "message": "The requested project could not be found."
-  }
-}
-```
-
-With common codes such as:
+Errors use the standard ASP.NET Core problem-details JSON (`status`, `title`, `detail`, `traceId`). `ApiExceptionHandler` in `Middleware/` turns exceptions into these codes:
 
 ```
 400 Bad Request
@@ -460,6 +429,6 @@ With common codes such as:
 403 Forbidden
 404 Not Found
 409 Conflict
-422 Validation Error
+503 Service Unavailable (attachment storage not configured)
 500 Internal Server Error
 ```
