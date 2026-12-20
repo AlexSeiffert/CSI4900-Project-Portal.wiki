@@ -38,7 +38,7 @@ draft → sent → offered → matched
 
 Working: sign-in, role-based pages, project browsing, group requests with file uploads, and the admin dashboard with insights, exports and settings.
 
-Not done: Microsoft (uOttawa) sign-in, hosting, and the security items in [Future Roadmap](7---Future-Roadmap).
+Not done: Microsoft (uOttawa) sign-in, hosting, and the security items in [Future Roadmap](7-%E2%80%93-Future-Roadmap).
 
 ## Repository map
 
