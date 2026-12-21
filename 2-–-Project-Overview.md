@@ -22,7 +22,8 @@ draft → sent → offered → matched
 1. A student picks a project and writes a message (2000 characters at most), then adds friends by email, up to the admin-set group size (3 by default).
 2. The app opens Outlook with the message to the supervisor. The student confirms they sent it, which moves the request to `sent`.
 3. The supervisor offers a match, or closes the request.
-4. Each member accepts or declines. The request becomes `matched` once every member has answered and at least one accepted. A student can accept only one project: their other pending offers become ineligible, and the project is marked taken. Deleting a project undoes this and frees the students.
+4. Each member accepts or declines. The request becomes `matched` (shown as "Accepted" in the app) once every member has answered and at least one accepted. A student can accept only one project: their other pending offers become ineligible, and the project is marked taken. Deleting a project undoes this and frees the students.
+5. Until any student has accepted, the student who made a sent or offered request can withdraw it, which closes it and ends the supervisor's access to the files.
 
 ## Stack
 

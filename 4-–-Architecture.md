@@ -86,7 +86,7 @@ An inquiry (shown as a request in the app) is a group request to a supervisor, u
 ```
 draft ──▶ sent ──▶ offered ──▶ matched
                       │
-any status ───────────┴──▶ closed (supervisor closes it, or nobody accepts)
+any status ───────────┴──▶ closed (supervisor closes it, creator withdraws it, or nobody accepts)
 ```
 
 - The creator adds friends by email, up to `max_group_size`. The members table and a trigger enforce the limit.
@@ -95,6 +95,8 @@ any status ───────────┴──▶ closed (supervisor clos
 - Moves through `offered`, `matched` and `closed` go through `offer_inquiry()` and `respond_to_inquiry()`, which take one shared lock so group answers across several inquiries stay consistent.
 - A member declining is removed from the inquiry, and cannot leave while an offer to them is open.
 - **One acceptance per student.** Accepting writes a row to `student_commitments` (permanent, unless the project is deleted). The student's pending answers on other open requests become `ineligible`, and they cannot create or join new requests.
+- The student who made a `sent` or `offered` request can withdraw it (`POST /inquiries/{id}/close`) until any member has accepted. The API and the database both enforce this, and the supervisor's file access ends when the request closes.
+- `respond_to_inquiry_with_status()` records an accept or decline and returns the resulting status. `matched` appears as "Accepted" in the interface.
 - `matched` happens only when every remaining member has answered and at least one accepted. `closed` happens when nobody accepted.
 
 ## Student files
@@ -167,7 +169,7 @@ backend/API/            Controllers, Services, Repositories, DTOs, Models, Stora
 backend/tests/API.Tests/
 frontend/uoProjects/    Pages, Admin, Inquiries, Auth, Services, Components, Theming
 frontend/tests/uoProjects.Tests/
-db/migrations/          0001–0015 SQL schema
+db/migrations/          0001–0013, 0015 and 0018 SQL schema
 db/seed/                database.mjs (apply migrations), users.mjs (manage users)
 db/tests/               RLS and constraint tests
 infra/                  supabase-cloud (Terraform), azuread (inactive scaffold)

@@ -35,6 +35,8 @@ Each requirement has an ID, a testable statement, and a status.
 | ST-9 | A student can save and unsave projects | Done |
 | ST-10 | A student can edit their profile and topic interests | Done |
 | ST-11 | A student receives project recommendations based on their interests | Planned |
+| ST-12 | The student who made a request can withdraw it while it is sent or offered, until any student has accepted. Withdrawing closes it and ends the supervisor's access to the files | Done |
+| ST-13 | A supervisor's page has a Contact supervisor button that opens an Outlook message to them. Nothing is saved in the portal | Done |
 
 ### Supervisors
 
@@ -65,7 +67,7 @@ Each requirement has an ID, a testable statement, and a status.
 | --- | --- | --- |
 | RQ-1 | A request moves only through these statuses: draft, sent, offered, matched, closed | Done |
 | RQ-2 | A request becomes `matched` only when every remaining member has answered and at least one accepted | Done |
-| RQ-3 | A request is closed when the supervisor closes it, or when every member declines | Done |
+| RQ-3 | A request is closed when the supervisor closes it, the student who made it withdraws it, or every member declines | Done |
 | RQ-4 | A member who declines is removed from the request, along with their files | Done |
 | RQ-5 | Deleting a project deletes its requests and releases any students who had accepted it | Done |
 | RQ-6 | A project becomes taken once any student accepts it. It then accepts no new requests, and the supervisor's own status for it is unchanged | Done |
@@ -88,4 +90,4 @@ Each requirement has an ID, a testable statement, and a status.
 | NF-11 | Quality | Every pull request runs the C# tests and, when the database changes, the row-level-security tests. A failure blocks the check |
 | NF-12 | Portability | A new developer can run the project on macOS, Linux or Windows (WSL) in about 15 minutes, with tool versions pinned by mise |
 | NF-13 | Usability | The interface follows `frontend/BRAND.md` and works in current desktop browsers |
-| NF-14 | Accessibility | Meets WCAG 2.2 AA and is usable on mobile. Navigation adapts below 700px wide. Neither has been audited yet |
+| NF-14 | Accessibility | Meets WCAG 2.2 AA and is usable on mobile. Below 700px wide the sidebar becomes a bottom icon bar, with a top bar for the logo and Sign out. Neither has been audited yet |
