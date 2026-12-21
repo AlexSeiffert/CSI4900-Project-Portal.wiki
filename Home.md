@@ -8,6 +8,7 @@ Source: [github.com/AlexSeiffert/CSI4900-Project-Portal](https://github.com/Alex
 
 | When you need to... | Read |
 | --- | --- |
+| Work with an AI coding agent responsibly | [Development](5-%E2%80%93-Development#using-ai-coding-agents): the rules in `AGENTS.md` |
 | Know what the app does | [Project Overview](2-%E2%80%93-Project-Overview) |
 | Host it publicly | [Deployment](6-%E2%80%93-Deployment) |
 | See what it must do | [Requirements](3-%E2%80%93-Requirements) |

@@ -25,6 +25,8 @@ draft → sent → offered → matched
 4. Each member accepts or declines. The request becomes `matched` (shown as "Accepted" in the app) once every member has answered and at least one accepted. A student can accept only one project: their other pending offers become ineligible, and the project is marked taken. Deleting a project undoes this and frees the students.
 5. Until any student has accepted, the student who made a sent or offered request can withdraw it, which closes it and ends the supervisor's access to the files.
 
+Projects are tagged from a fixed set of nine topics plus **Other**, for projects that fit none of them.
+
 ## Stack
 
 | Part | Technology |

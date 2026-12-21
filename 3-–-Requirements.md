@@ -45,7 +45,7 @@ Each requirement has an ID, a testable statement, and a status.
 | SU-1 | A supervisor can see the requests sent to them | Done |
 | SU-2 | A supervisor can open a request, read its message, see its students and view every member's files | Done |
 | SU-3 | A supervisor can offer a match on a sent request, or close any request | Done |
-| SU-4 | A supervisor can create, edit, archive and delete their own projects, with topic tags and a status | Done |
+| SU-4 | A supervisor can create, edit, archive and delete their own projects, with topic tags and a status. Topics come from a fixed set of nine plus Other, for projects that fit none | Done |
 | SU-5 | A supervisor can edit their profile (contact email, external link, about me, topics) and set whether they accept inquiries | Done |
 | SU-4a | A supervisor deleting a project also deletes its requests and releases any student who had accepted it, so they can request again | Done |
 | SU-6 | A supervisor cannot edit another supervisor's projects or profile | Done (API and database) |
