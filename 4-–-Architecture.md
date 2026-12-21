@@ -70,7 +70,7 @@ The schema lives only in `db/migrations/*.sql`, applied in order by `node db/see
 
 ## Topics
 
-One shared `topics` table is tagged onto projects and listed as supervisor and student interests. `get_or_create_topic()` reuses an existing topic regardless of case, so "NLP" and "nlp" never become two rows.
+One shared `topics` table is tagged onto projects and listed as supervisor and student interests. The app uses a fixed set of nine topics plus **Other** for projects that fit none of them: AI/ML, Software Engineering, Web & Mobile, Security & Privacy, Data & Databases, Systems & Networks, HCI & Design, Games & Graphics and Theory & Algorithms. Migration `0012` creates them and folds older topics into the closest match, or into Other. `get_or_create_topic()` reuses an existing topic regardless of case, so "NLP" and "nlp" never become two rows.
 
 ## Projects
 
