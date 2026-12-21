@@ -9,7 +9,7 @@ Finding a CSI4900 honours project and supervisor currently means scattered email
 | Role | Can do |
 | --- | --- |
 | **Student** | Browse and filter projects and supervisors, save projects, start a group request (add friends by email, attach a résumé and transcript), accept or decline offers |
-| **Supervisor** | Edit their profile and topics, create, edit and archive projects, review requests, offer a match or close a request |
+| **Supervisor** | Edit their profile and topics, create, edit, archive and delete projects (My Projects), review requests, offer a match or close a request |
 | **Admin** | See and edit everything, set the maximum group size, archive or unarchive all projects, export data |
 
 ## How a request works
@@ -22,7 +22,7 @@ draft → sent → offered → matched
 1. A student picks a project and writes a message (2000 characters at most), then adds friends by email, up to the admin-set group size (3 by default).
 2. The app opens Outlook with the message to the supervisor. The student confirms they sent it, which moves the request to `sent`.
 3. The supervisor offers a match, or closes the request.
-4. Each member accepts or declines. The request becomes `matched` once every member has answered and at least one accepted.
+4. Each member accepts or declines. The request becomes `matched` once every member has answered and at least one accepted. A student can accept only one project: their other pending offers become ineligible, and the project is marked taken. Deleting a project undoes this and frees the students.
 
 ## Stack
 
@@ -36,7 +36,7 @@ draft → sent → offered → matched
 
 ## Status
 
-Working: sign-in, role-based pages, project browsing, group requests with file uploads, and the admin dashboard with insights, exports and settings.
+Working: sign-in, role-based pages, project browsing, group requests with résumé and transcript uploads on student profiles, and the admin dashboard with insights, exports and settings.
 
 Not done: Microsoft (uOttawa) sign-in, hosting, and the security items in [Future Roadmap](7-%E2%80%93-Future-Roadmap).
 

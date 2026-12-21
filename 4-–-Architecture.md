@@ -94,7 +94,7 @@ any status ───────────┴──▶ closed (supervisor clos
 - The app does not send email. It opens Outlook with a prefilled message to the supervisor, and a member confirms they sent it (`confirm_inquiry_sent()` sets `sent_at` and `sent_by_student_id`). `request_key` makes creating a request safe to retry.
 - Moves through `offered`, `matched` and `closed` go through `offer_inquiry()` and `respond_to_inquiry()`, which take one shared lock so group answers across several inquiries stay consistent.
 - A member declining is removed from the inquiry, and cannot leave while an offer to them is open.
-- **One acceptance per student.** Accepting writes a row to `student_commitments` (permanent). The student's pending answers on other open requests become `ineligible`, and they cannot create or join new requests.
+- **One acceptance per student.** Accepting writes a row to `student_commitments` (permanent, unless the project is deleted). The student's pending answers on other open requests become `ineligible`, and they cannot create or join new requests.
 - `matched` happens only when every remaining member has answered and at least one accepted. `closed` happens when nobody accepted.
 
 ## Student files
@@ -158,7 +158,7 @@ Colours and typography are defined in `frontend/BRAND.md`. The [frontend README]
 | --- | --- | --- |
 | `backend/tests/API.Tests` | Controllers, services, repositories and DTO mapping, on an in-memory database | `dotnet test uoProjects.slnx` |
 | `frontend/tests/uoProjects.Tests` | Frontend services | `dotnet test uoProjects.slnx` |
-| `db/tests` (14 SQL files) | Triggers, constraints and RLS policies for every table, on a throwaway Supabase stack | GitHub Actions on pull requests that touch `db/**`. Needs Docker locally |
+| `db/tests` (19 SQL files) | Triggers, constraints and RLS policies for every table, on a throwaway Supabase stack | GitHub Actions on pull requests that touch `db/**`. Needs Docker locally |
 
 # Repository layout
 

@@ -26,9 +26,9 @@ Each requirement has an ID, a testable statement, and a status.
 | --- | --- | --- |
 | ST-1 | A student can start a request about a project with a message of up to 2000 characters | Done |
 | ST-2 | The creator can add friends by email, up to the admin-set group size. An email that is not a registered student is rejected | Done |
-| ST-3 | Each member can upload their own PDF résumé and transcript, 2 MB each at most | Done |
+| ST-3 | A student keeps one PDF résumé and one PDF transcript on their profile, 2 MB each at most. A supervisor can read them once the student is on a request that has been sent | Done |
 | ST-4 | A member can send the request, which opens a prefilled Outlook message to the supervisor and records that it was sent once the student confirms | Done |
-| ST-5 | A member can accept or decline an offer. Accepting one offer is permanent: the student's other pending offers become ineligible and they can't join new requests, after asking them to confirm | Done |
+| ST-5 | A member can accept or decline an offer. Accepting one offer is permanent, unless its project is later deleted: the student's other pending offers become ineligible and they can't join new requests, after asking them to confirm | Done |
 | ST-6 | A member can leave a request. A creator can remove a friend from a draft | Done |
 | ST-7 | A student can see their requests with their status | Done |
 | ST-8 | A student can browse, search and filter projects and supervisors by topic, status and date | Done |
@@ -45,6 +45,7 @@ Each requirement has an ID, a testable statement, and a status.
 | SU-3 | A supervisor can offer a match on a sent request, or close any request | Done |
 | SU-4 | A supervisor can create, edit, archive and delete their own projects, with topic tags and a status | Done |
 | SU-5 | A supervisor can edit their profile (contact email, external link, about me, topics) and set whether they accept inquiries | Done |
+| SU-4a | A supervisor deleting a project also deletes its requests and releases any student who had accepted it, so they can request again | Done |
 | SU-6 | A supervisor cannot edit another supervisor's projects or profile | Done (API and database) |
 
 ### Admins
@@ -66,7 +67,9 @@ Each requirement has an ID, a testable statement, and a status.
 | RQ-2 | A request becomes `matched` only when every remaining member has answered and at least one accepted | Done |
 | RQ-3 | A request is closed when the supervisor closes it, or when every member declines | Done |
 | RQ-4 | A member who declines is removed from the request, along with their files | Done |
-| RQ-5 | A request survives the deletion of its project | Done |
+| RQ-5 | Deleting a project deletes its requests and releases any students who had accepted it | Done |
+| RQ-6 | A project becomes taken once any student accepts it. It then accepts no new requests, and the supervisor's own status for it is unchanged | Done |
+| RQ-7 | A student can accept only one project. Their other pending offers become ineligible | Done |
 
 ## Non-functional requirements
 
