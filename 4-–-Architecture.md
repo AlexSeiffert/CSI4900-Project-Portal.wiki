@@ -60,9 +60,11 @@ The schema lives only in `db/migrations/*.sql`, applied in order by `node db/see
 | `topics` | `id`, `name` (unique ignoring case) | Everyone reads. Written only through `get_or_create_topic()` |
 | `supervisor_topic_interests`, `student_topic_interests`, `project_topic_tags` | profile or project id plus `topic_id` | The owner |
 | `projects` | `supervisor_id`, `title`, `description`, `external_url`, `status` (`available`, `unavailable`, `archived`), `posted_at` | The owning supervisor and admins write. Everyone reads |
-| `inquiries` | `student_id` (creator), `supervisor_id`, `project_id` (kept as null if the project is deleted), `status`, `message` (2000 characters at most) | Members, the supervisor and admins |
-| `inquiry_members` | `inquiry_id`, `student_id`, `response` (`pending`, `accepted`, `declined`) | Members, the supervisor and admins |
-| `inquiry_attachments` | `inquiry_id`, `student_id`, `kind` (`resume`, `transcript`), `storage_path`, `size_bytes` (2 MB at most) | Members, the supervisor and admins |
+| `inquiries` | `student_id` (creator), `supervisor_id`, `project_id` (inquiries are deleted with their project), `status`, `message` (2000 characters at most), `sent_at`, `sent_by_student_id`, `request_key` | Members, the supervisor (once it is not a draft) and admins |
+| `inquiry_members` | `inquiry_id`, `student_id`, `response` (`pending`, `accepted`, `declined`, `ineligible`) | Members, the supervisor and admins |
+| `student_commitments` | `student_id` (primary key), `inquiry_id`, `accepted_at` | Read-only: the student and admins. Written by triggers |
+| `student_files` | `student_id`, `kind` (`resume`, `transcript`), `storage_path`, `size_bytes` (2 MB at most) | The student. A supervisor can read files of students on a sent, offered or accepted request |
+| `inquiry_attachments` | `inquiry_id`, `student_id`, `kind`, `storage_path`, `size_bytes` | Legacy per-request files, no longer written |
 | `student_saved_projects` | `student_id`, `project_id`, `saved_at` | The student |
 | `app_settings` | a single row with `max_group_size` (1 to 10, default 3) | Everyone reads. Admins write |
 
@@ -70,36 +72,47 @@ The schema lives only in `db/migrations/*.sql`, applied in order by `node db/see
 
 One shared `topics` table is tagged onto projects and listed as supervisor and student interests. `get_or_create_topic()` reuses an existing topic regardless of case, so "NLP" and "nlp" never become two rows.
 
+## Projects
+
+A supervisor owns their projects. The database policies and the API both allow only the owner or an admin to edit or delete one.
+
+- A project is **taken** once any student has accepted it through an inquiry (`taken_project_ids()`). The API adds a read-only `taken` flag to each project. A taken project accepts no new inquiries, and the supervisor's own `status` is left unchanged.
+- `delete_project()` deletes the project together with its inquiries and the students' acceptances on them, in one transaction under the shared workflow lock. The students become free to request again, as if the match never happened.
+
 ## Inquiries
 
-An inquiry is a group request about one project, sent to that project's supervisor.
+An inquiry (shown as a request in the app) is a group request to a supervisor, usually about one project. `project_id` is null for a general inquiry.
 
 ```
 draft ──▶ sent ──▶ offered ──▶ matched
                       │
-any status ───────────┴──▶ closed (supervisor closes it, or every member declines)
+any status ───────────┴──▶ closed (supervisor closes it, or nobody accepts)
 ```
 
 - The creator adds friends by email, up to `max_group_size`. The members table and a trigger enforce the limit.
-- A member declining is removed from the inquiry. Accepting an offer declines the student's other pending offers in the same transaction.
-- `matched` happens only through a student's accept, when every remaining member has answered and at least one accepted.
-- The app does not send email. It opens Outlook with a prefilled message to the supervisor, and the student confirms they sent it.
+- A supervisor cannot see a request until it has been sent. Drafts are visible only to their members.
+- The app does not send email. It opens Outlook with a prefilled message to the supervisor, and a member confirms they sent it (`confirm_inquiry_sent()` sets `sent_at` and `sent_by_student_id`). `request_key` makes creating a request safe to retry.
+- Moves through `offered`, `matched` and `closed` go through `offer_inquiry()` and `respond_to_inquiry()`, which take one shared lock so group answers across several inquiries stay consistent.
+- A member declining is removed from the inquiry, and cannot leave while an offer to them is open.
+- **One acceptance per student.** Accepting writes a row to `student_commitments` (permanent). The student's pending answers on other open requests become `ineligible`, and they cannot create or join new requests.
+- `matched` happens only when every remaining member has answered and at least one accepted. `closed` happens when nobody accepted.
 
-## Attachments
+## Student files
 
-Each member uploads their own PDF résumé and transcript.
+Each student keeps one PDF résumé and one PDF transcript on their profile (`student_files`). A new upload replaces the old file. Requests carry no uploads of their own.
 
 ```
 Browser asks the API for an upload URL
       ↓
 Browser PUTs the PDF straight to Supabase Storage (never through the API)
       ↓
-Browser registers the file with the API → row in inquiry_attachments
+Browser registers the file with the API → row in student_files
       ↓
-Supervisor or member opens it: API returns a 5-minute signed view link
+Owner, or a supervisor with a sent, offered or accepted request from that student,
+opens it: API returns a 5-minute signed view link
 ```
 
-Files sit in the private bucket `inquiry-attachments`, which accepts PDFs of 2 MB at most, and Storage policies decide who can read each file. The API calls Storage with the caller's own token, so it needs a real Supabase sign-in.
+Files sit in the private bucket `inquiry-attachments` (kept under its original name) at `<student_id>/profile/<kind>-<id>.pdf`. The bucket accepts PDFs of 2 MB at most, and Storage policies decide who can read each file. The API calls Storage with the caller's own token, so it needs a real Supabase sign-in.
 
 # API
 
@@ -112,7 +125,7 @@ ASP.NET Core Web API under `/api/v1`. The full endpoint list with examples is in
 | Layer | Responsibility |
 | --- | --- |
 | Controllers (`Controllers/`) | Read the HTTP request, call one service, return the response. No business logic |
-| Services (`Services/`) | One domain each: Project, Inquiry, Student, Supervisor, SavedProject, Settings, Topic. Business rules and permission checks. A service does not call another service |
+| Services (`Services/`) | One domain each: Project, Inquiry, Student, Supervisor, SavedProject, Settings, Topic, StudentFile. Business rules and permission checks. A service does not call another service |
 | Repositories (`Repositories/`) | Database access through EF Core. The caller's identity is passed to Postgres here |
 | Orchestrations (`Orchestrations/`) | Reserved for workflows spanning several services. Empty, because none has been needed |
 | DTOs (`DTOs/`) | Response and request shapes |
@@ -154,7 +167,7 @@ backend/API/            Controllers, Services, Repositories, DTOs, Models, Stora
 backend/tests/API.Tests/
 frontend/uoProjects/    Pages, Admin, Inquiries, Auth, Services, Components, Theming
 frontend/tests/uoProjects.Tests/
-db/migrations/          0001–0013 SQL schema
+db/migrations/          0001–0015 SQL schema
 db/seed/                database.mjs (apply migrations), users.mjs (manage users)
 db/tests/               RLS and constraint tests
 infra/                  supabase-cloud (Terraform), azuread (inactive scaffold)

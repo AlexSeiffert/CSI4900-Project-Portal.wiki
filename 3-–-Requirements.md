@@ -28,7 +28,7 @@ Each requirement has an ID, a testable statement, and a status.
 | ST-2 | The creator can add friends by email, up to the admin-set group size. An email that is not a registered student is rejected | Done |
 | ST-3 | Each member can upload their own PDF résumé and transcript, 2 MB each at most | Done |
 | ST-4 | A member can send the request, which opens a prefilled Outlook message to the supervisor and records that it was sent once the student confirms | Done |
-| ST-5 | A member can accept or decline an offer. Accepting one offer declines the student's other pending offers, after asking them to confirm | Done |
+| ST-5 | A member can accept or decline an offer. Accepting one offer is permanent: the student's other pending offers become ineligible and they can't join new requests, after asking them to confirm | Done |
 | ST-6 | A member can leave a request. A creator can remove a friend from a draft | Done |
 | ST-7 | A student can see their requests with their status | Done |
 | ST-8 | A student can browse, search and filter projects and supervisors by topic, status and date | Done |
