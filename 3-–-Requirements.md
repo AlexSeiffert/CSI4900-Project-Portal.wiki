@@ -88,4 +88,4 @@ Each requirement has an ID, a testable statement, and a status.
 | NF-11 | Quality | Every pull request runs the C# tests and, when the database changes, the row-level-security tests. A failure blocks the check |
 | NF-12 | Portability | A new developer can run the project on macOS, Linux or Windows (WSL) in about 15 minutes, with tool versions pinned by mise |
 | NF-13 | Usability | The interface follows `frontend/BRAND.md` and works in current desktop browsers |
-| NF-14 | Accessibility | Meets WCAG 2.2 AA and is usable on mobile. This has not been audited yet |
+| NF-14 | Accessibility | Meets WCAG 2.2 AA and is usable on mobile. Navigation adapts below 700px wide. Neither has been audited yet |

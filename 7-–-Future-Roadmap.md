@@ -40,10 +40,9 @@ Ordered by what to do first.
 - Email from the app. Today the student sends the email themselves through Outlook, and the API only records that they did.
 - Notify students on offers and supervisors on new requests.
 
-## 6. Mobile and accessibility
+## 6. Mobile, accessibility and language
 
-- A mobile-first pass on the tables, wizards and admin dashboard.
-- Installable web app (PWA), with offline reading of saved projects.
+- Mobile layouts for the tables, request wizard and admin dashboard. Navigation already adapts below 700px, but these views have not had a mobile pass.
 - An accessibility audit against WCAG 2.2 AA, covering keyboard use, contrast and screen readers.
 - French language support.
 

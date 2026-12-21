@@ -150,7 +150,7 @@ Blazor WebAssembly (.NET 10) with MudBlazor components and Tailwind CSS. Typed s
 | `Auth/` | Sign-in state and `RoleGate` |
 | `Components/`, `Layout/`, `Theming/`, `Styles/` | Shared UI, the MudBlazor theme and Tailwind input |
 
-Colours and typography are defined in `frontend/BRAND.md`. The [frontend README](https://github.com/AlexSeiffert/CSI4900-Project-Portal/blob/main/frontend/README.md) lists every route.
+Below 700px wide the sidebar becomes a fixed bottom icon bar and a top bar (`MobileBar`) holds the logo and Sign out. Colours and typography are defined in `frontend/BRAND.md`. The [frontend README](https://github.com/AlexSeiffert/CSI4900-Project-Portal/blob/main/frontend/README.md) lists every route.
 
 # Testing
 
