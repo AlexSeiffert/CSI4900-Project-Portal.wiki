@@ -55,7 +55,7 @@ Each requirement has an ID, a testable statement, and a status.
 | ID | Requirement | Status |
 | --- | --- | --- |
 | AD-1 | An admin can view all projects, students, supervisors and inquiries, and edit or delete projects (including changing a project's supervisor) and edit student and supervisor profiles | Done |
-| AD-2 | The project list loads 25 rows at a time, with search, filters and sorting applied across all projects | Done |
+| AD-2 | The admin project, student and supervisor lists load 25 rows at a time, with search, filters and sorting applied across all projects | Done |
 | AD-3 | An admin can archive all projects or unarchive all projects. Each asks for confirmation first | Done |
 | AD-4 | An admin can set the maximum group size from 1 to 10. Lowering it never removes existing members | Done |
 | AD-5 | An admin can view insights: project, supervisor, topic and inquiry statistics, and the flow of inquiries by status | Done |

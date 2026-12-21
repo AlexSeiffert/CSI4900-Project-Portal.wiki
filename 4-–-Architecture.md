@@ -108,13 +108,13 @@ Browser asks the API for an upload URL
       ↓
 Browser PUTs the PDF straight to Supabase Storage (never through the API)
       ↓
-Browser registers the file with the API → row in student_files
+Browser registers the file with the API → register_student_file() checks the stored object, then writes the row in student_files
       ↓
 Owner, or a supervisor with a sent, offered or accepted request from that student,
 opens it: API returns a 5-minute signed view link
 ```
 
-Files sit in the private bucket `inquiry-attachments` (kept under its original name) at `<student_id>/profile/<kind>-<id>.pdf`. The bucket accepts PDFs of 2 MB at most, and Storage policies decide who can read each file. The API calls Storage with the caller's own token, so it needs a real Supabase sign-in.
+Files sit in the private bucket `inquiry-attachments` (kept under its original name) at `<student_id>/profile/<kind>-<id>.pdf`. The bucket accepts PDFs of 2 MB at most. Registration checks the path, that the object exists, its MIME type and its real size, and a failed registration leaves the previous file in place. Storage policies decide who can read each file. The API calls Storage with the caller's own token, so it needs a real Supabase sign-in.
 
 # API
 
@@ -130,11 +130,13 @@ ASP.NET Core Web API under `/api/v1`. The full endpoint list with examples is in
 | Services (`Services/`) | One domain each: Project, Inquiry, Student, Supervisor, SavedProject, Settings, Topic, StudentFile. Business rules and permission checks. A service does not call another service |
 | Repositories (`Repositories/`) | Database access through EF Core. The caller's identity is passed to Postgres here |
 | Orchestrations (`Orchestrations/`) | Reserved for workflows spanning several services. Empty, because none has been needed |
+| `PortalReadService` | Read-only reads built for the catalogue and the admin dashboard, using direct EF projections instead of repositories |
 | DTOs (`DTOs/`) | Response and request shapes |
 
 ## Conventions
 
 - Routes are plural lowercase nouns with no verbs, and the HTTP method is the action. For example `GET /projects`, `GET /projects/{id}`, `POST /projects`, `PUT /projects/{id}` and `DELETE /projects/{id}`. Filters are sub-resources, such as `/projects/supervisors/{id}`, `/projects/statuses/{status}` and `/projects/topics/{id}`.
+- `GET /projects/catalogue` returns the paged, server-filtered project list (10 rows by default). Admin dashboard data comes from `/admin` routes that need the Admin policy: a summary, aggregated insights, and paged student, supervisor, inquiry, project and saved-project lists (25 rows by default, 100 at most), plus record detail.
 - Bodies are JSON. Success is 200, 201 or 204.
 - Errors use ASP.NET Core problem-details JSON (`status`, `title`, `detail`, `traceId`). `ApiExceptionHandler` maps exceptions to 400, 401, 403, 404, 409 and 500. It returns 503 when attachment storage is not configured.
 - Lists return basic fields. A single record adds its related supervisor, topics and inquiries.
@@ -158,9 +160,9 @@ Below 700px wide the sidebar becomes a fixed bottom icon bar and a top bar (`Mob
 
 | Suite | Covers | Runs |
 | --- | --- | --- |
-| `backend/tests/API.Tests` | Controllers, services, repositories and DTO mapping, on an in-memory database | `dotnet test uoProjects.slnx` |
+| `backend/tests/API.Tests` | Controllers, services, repositories and DTO mapping, on an in-memory database, which is allowed only in Development and Testing (other environments need PostgreSQL) | `dotnet test uoProjects.slnx` |
 | `frontend/tests/uoProjects.Tests` | Frontend services | `dotnet test uoProjects.slnx` |
-| `db/tests` (19 SQL files) | Triggers, constraints and RLS policies for every table, on a throwaway Supabase stack | GitHub Actions on pull requests that touch `db/**`. Needs Docker locally |
+| `db/tests` (18 SQL files) | Triggers, constraints and RLS policies for every table, on a throwaway Supabase stack | GitHub Actions on pull requests that touch `db/**`. Needs Docker locally |
 
 # Repository layout
 
